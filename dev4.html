@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture, Food Tech & Rural Development - Agri Sense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .agri-gradient {
+            background: linear-gradient(135deg, #065f46 0%, #059669 25%, #10b981 50%, #34d399 75%, #6ee7b7 100%);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        .floating-delay-1 { animation-delay: -2s; }
+        .floating-delay-2 { animation-delay: -4s; }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(2deg); }
+            66% { transform: translateY(-10px) rotate(-1deg); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        
+        .slide-in-up {
+            animation: slideInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+                transform: scale(1.05);
+            }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(16, 185, 129, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(16, 185, 129, 1);
+            transform: translateX(-5px);
+        }
+        
+        .hidden { display: none; }
+        .show { display: block; }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #22c55e 100%);
+            height: 8px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShine 2s ease-in-out infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { width: 0%; left: 0%; }
+            50% { width: 100%; left: 0%; }
+            100% { width: 0%; left: 100%; }
+        }
+        
+        .market-animation {
+            animation: marketPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes marketPulse {
+            0%, 100% { 
+                transform: scale(1);
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: hue-rotate(180deg);
+            }
+        }
+        
+        .crop-scan {
+            animation: cropScan 4s linear infinite;
+        }
+        
+        @keyframes cropScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .tech-innovation {
+            animation: techGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes techGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+            }
+        }
+        
+        .modal {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .insight-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .insight-card:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 100%);
+            transform: translateY(-5px);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .product-card:hover {
+            border-color: #10b981;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+        }
+        
+        .order-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-confirmed { background: #d1fae5; color: #065f46; }
+        .status-shipped { background: #dbeafe; color: #1e40af; }
+        .status-delivered { background: #dcfce7; color: #166534; }
+        
+        .disease-detection-area {
+            border: 3px dashed #10b981;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .disease-detection-area:hover {
+            border-color: #059669;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+        
+        .disease-detection-area.dragover {
+            border-color: #ef4444;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+        
+        .detection-result {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        
+        .confidence-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #22c55e 100%);
+            transition: width 1s ease;
+        }
+        
+        .donation-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .donation-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .urgency-high { border-left: 4px solid #ef4444; }
+        .urgency-medium { border-left: 4px solid #f59e0b; }
+        .urgency-low { border-left: 4px solid #10b981; }
+        
+        .restricted-access {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #ef4444;
+        }
+        
+        .access-granted {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #10b981;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #0ea5e9;
+        }
+        
+        .analytics-chart {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #f59e0b;
+        }
+        
+        .supply-chain {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            border: 1px solid #8b5cf6;
+        }
+        
+        .income-boost {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid #10b981;
+        }
+        
+        .sustainable-agri {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #22c55e;
+        }
+        
+        .live-treatment {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border: 2px solid #ef4444;
+            animation: livePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes livePulse {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+            }
+        }
+        
+        .farmer-network {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Back Button -->
+    <button class="back-button text-white px-4 py-2 rounded-full font-semibold hidden" id="backButton" onclick="goBack()">
+        ← Return
+    </button>
+
+    <!-- Page 1: Home Page -->
+    <div id="homePage" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full z-40 agri-gradient">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <!-- Title Left -->
+                    <div class="flex items-center space-x-3">
+                        <div class="text-4xl floating">🌾</div>
+                        <div>
+                            <div class="text-3xl font-bold text-white">Agri Sense</div>
+                            <div class="text-sm text-green-200">Agriculture, Food Tech & Rural Development</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Buttons Right -->
+                    <div class="flex space-x-4">
+                        <button onclick="showAbout()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300">
+                            About
+                        </button>
+                        <button onclick="showContact()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300">
+                            Contact
+                        </button>
+                        <button onclick="showFunctionalities()" class="bg-white text-green-600 px-8 py-2 rounded-full font-bold transition-all duration-300 pulse-glow hover:bg-green-50">
+                            Explore
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="agri-gradient min-h-screen flex items-center relative overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 text-8xl floating">🌾</div>
+                <div class="absolute top-32 right-20 text-6xl floating floating-delay-1">🚜</div>
+                <div class="absolute bottom-32 left-20 text-7xl floating floating-delay-2">🏪</div>
+                <div class="absolute bottom-20 right-10 text-5xl floating">🤖</div>
+                <div class="absolute top-1/2 left-1/4 text-4xl floating floating-delay-1">📱</div>
+                <div class="absolute top-1/3 right-1/3 text-6xl floating floating-delay-2">🌱</div>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="floating mb-8">
+                    <div class="text-9xl mb-6">🌾🚜🏪</div>
+                </div>
+                
+                <h1 class="text-8xl font-black mb-4 text-white slide-in-left">
+                    Agriculture, Food Tech & Rural Development
+                </h1>
+                
+                <h2 class="text-6xl font-bold mb-8 text-green-200 slide-in-right delay-1">
+                    Agri Sense Platform
+                </h2>
+                
+                <p class="text-2xl mb-12 max-w-4xl mx-auto text-green-100 slide-in-up delay-2">
+                    Comprehensive agricultural technology ecosystem connecting farmers, optimizing supply chains, 
+                    detecting crop diseases with AI, and coordinating food donations to reduce waste
+                </p>
+                
+                <div class="flex justify-center space-x-8 mb-16 slide-in-up delay-3">
+                    <div class="glass-effect px-8 py-4 rounded-2xl">
+                        <div class="text-4xl font-black text-white">750K+</div>
+                        <div class="text-sm text-green-200">Farmers Connected</div>
+                    </div>
+                    <div class="glass-effect px-8 py-4 rounded-2xl">
+                        <div class="text-4xl font-black text-white">₹5.2Cr</div>
+                        <div class="text-sm text-green-200">Daily Transactions</div>
+                    </div>
+                    <div class="glass-effect px-8 py-4 rounded-2xl">
+                        <div class="text-4xl font-black text-white">99.2%</div>
+                        <div class="text-sm text-green-200">AI Accuracy</div>
+                    </div>
+                    <div class="glass-effect px-8 py-4 rounded-2xl">
+                        <div class="text-4xl font-black text-white">24/7</div>
+                        <div class="text-sm text-green-200">Live Support</div>
+                    </div>
+                </div>
+                
+                <button onclick="showFunctionalities()" class="bg-white text-green-600 px-12 py-6 rounded-2xl text-2xl font-bold transition-all duration-300 transform hover:scale-105 pulse-glow slide-in-up delay-4">
+                    🚀 Explore Our Complete Solutions
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 2: Main Functionalities -->
+    <div id="functionalitiesPage" class="min-h-screen hidden">
+        <section class="py-20 bg-gradient-to-br from-green-50 to-emerald-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h1 class="text-6xl font-bold mb-6 text-gray-800 slide-in-up">🌾 Agriculture, Food Tech & Rural Development</h1>
+                    <h2 class="text-4xl font-bold mb-6 text-green-600 slide-in-up delay-1">Agri Sense - Complete Technology Solutions</h2>
+                    <p class="text-2xl text-gray-600 max-w-4xl mx-auto slide-in-up delay-2">
+                        Three comprehensive agricultural technology platforms designed to revolutionize farming, 
+                        optimize supply chains, and create sustainable rural development
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Rural E-commerce Platform -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg card-hover slide-in-left delay-1">
+                        <div class="text-center mb-6">
+                            <div class="text-8xl mb-4 floating">🛒</div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Rural E-commerce Platforms</h2>
+                            <p class="text-lg text-gray-600 mb-6">
+                                Complete digital marketplace connecting farmers directly to buyers, streamlining agricultural supply chains with advanced features.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="feature-highlight p-4 rounded-xl">
+                                <h4 class="font-bold text-blue-800 mb-2">🏪 Digital Marketplace Features</h4>
+                                <p class="text-sm text-blue-700">Complete shopping cart, secure payments, order management</p>
+                            </div>
+                            <div class="analytics-chart p-4 rounded-xl">
+                                <h4 class="font-bold text-yellow-800 mb-2">📊 Market Analytics & Insights</h4>
+                                <p class="text-sm text-yellow-700">Real-time pricing, demand forecasting, market trends</p>
+                            </div>
+                            <div class="supply-chain p-4 rounded-xl">
+                                <h4 class="font-bold text-purple-800 mb-2">🚚 Supply Chain Optimization</h4>
+                                <p class="text-sm text-purple-700">Logistics tracking, inventory management, delivery optimization</p>
+                            </div>
+                            <div class="income-boost p-4 rounded-xl">
+                                <h4 class="font-bold text-green-800 mb-2">💰 Farmer Income Boost</h4>
+                                <p class="text-sm text-green-700">Direct sales, premium pricing, reduced intermediaries</p>
+                            </div>
+                            <div class="sustainable-agri p-4 rounded-xl">
+                                <h4 class="font-bold text-emerald-800 mb-2">🌱 Sustainable Agriculture</h4>
+                                <p class="text-sm text-emerald-700">Organic certification, eco-friendly practices, carbon credits</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showEcommercePage()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-xl transition-colors text-lg">
+                            🔍 Explore E-commerce Platform
+                        </button>
+                    </div>
+                    
+                    <!-- AI Crop Disease Detection -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg card-hover slide-in-up delay-2">
+                        <div class="text-center mb-6">
+                            <div class="text-8xl mb-4 floating floating-delay-1">🤖</div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">AI Crop Disease Detection</h2>
+                            <p class="text-lg text-gray-600 mb-6">
+                                Advanced computer vision system for instant crop disease detection with live treatment plans and farmer network alerts.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                <h4 class="font-bold text-red-800 mb-2">📸 Image Analysis System</h4>
+                                <p class="text-sm text-red-700">Upload crop images for instant AI-powered disease detection</p>
+                            </div>
+                            <div class="live-treatment p-4 rounded-xl">
+                                <h4 class="font-bold text-red-800 mb-2">💊 Live Treatment Plans</h4>
+                                <p class="text-sm text-red-700">Instant treatment recommendations displayed live on screen</p>
+                            </div>
+                            <div class="farmer-network p-4 rounded-xl">
+                                <h4 class="font-bold text-blue-800 mb-2">👥 Nearby Farmers Network</h4>
+                                <p class="text-sm text-blue-700">Connect with available farmers in your area for support</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showAIDetectionPage()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-6 rounded-xl transition-colors text-lg">
+                            🔍 Explore AI Detection System
+                        </button>
+                    </div>
+                    
+                    <!-- Food Donation & Waste Reduction -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg card-hover slide-in-right delay-3">
+                        <div class="text-center mb-6">
+                            <div class="text-8xl mb-4 floating floating-delay-2">🍎</div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Food Donation & Waste Reduction</h2>
+                            <p class="text-lg text-gray-600 mb-6">
+                                Restricted access platform coordinating food donations with verified donors and NGOs to reduce waste effectively.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="restricted-access p-4 rounded-xl">
+                                <h4 class="font-bold text-red-800 mb-2">🔒 Restricted Access System</h4>
+                                <p class="text-sm text-red-700">Verified donors and NGOs only - secure platform access</p>
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-xl border border-teal-200">
+                                <h4 class="font-bold text-teal-800 mb-2">📋 Donor Data Management</h4>
+                                <p class="text-sm text-teal-700">Complete donor profiles and available items tracking</p>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+                                <h4 class="font-bold text-purple-800 mb-2">📊 Active Status Monitoring</h4>
+                                <p class="text-sm text-purple-700">Real-time donation status and availability updates</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showFoodDonationPage()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl transition-colors text-lg">
+                            🔍 Explore Food Donation Platform
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Platform Overview Stats -->
+                <div class="mt-16 bg-white p-8 rounded-3xl shadow-lg">
+                    <h3 class="text-3xl font-bold mb-8 text-center text-gray-800">🎯 Complete Platform Impact Overview</h3>
+                    <div class="grid md:grid-cols-8 gap-4">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation">
+                                <div class="text-3xl">👥</div>
+                            </div>
+                            <div class="stats-counter">3.2M</div>
+                            <div class="text-sm text-gray-600">Active Users</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 0.2s;">
+                                <div class="text-3xl">🌾</div>
+                            </div>
+                            <div class="stats-counter">750K</div>
+                            <div class="text-sm text-gray-600">Farmers Connected</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 0.4s;">
+                                <div class="text-3xl">💰</div>
+                            </div>
+                            <div class="stats-counter">₹185Cr</div>
+                            <div class="text-sm text-gray-600">Monthly GMV</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 0.6s;">
+                                <div class="text-3xl">🤖</div>
+                            </div>
+                            <div class="stats-counter">99.2%</div>
+                            <div class="text-sm text-gray-600">AI Accuracy</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 0.8s;">
+                                <div class="text-3xl">♻️</div>
+                            </div>
+                            <div class="stats-counter">3.8M</div>
+                            <div class="text-sm text-gray-600">Tons Food Saved</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 1.0s;">
+                                <div class="text-3xl">🏘️</div>
+                            </div>
+                            <div class="stats-counter">4,250</div>
+                            <div class="text-sm text-gray-600">Villages Covered</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 1.2s;">
+                                <div class="text-3xl">🚚</div>
+                            </div>
+                            <div class="stats-counter">98.5%</div>
+                            <div class="text-sm text-gray-600">Delivery Success</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 market-animation" style="animation-delay: 1.4s;">
+                                <div class="text-3xl">🌱</div>
+                            </div>
+                            <div class="stats-counter">45%</div>
+                            <div class="text-sm text-gray-600">Income Increase</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 3: Rural E-commerce Platform -->
+    <div id="ecommercePage" class="min-h-screen hidden">
+        <section class="py-20 bg-gradient-to-br from-purple-50 to-indigo-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold mb-6 text-gray-800">🛒 Rural E-commerce Platform</h1>
+                    <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                        Complete digital marketplace with advanced features for farmers and buyers
+                    </p>
+                </div>
+                
+                <!-- Feature Navigation -->
+                <div class="flex justify-center mb-8">
+                    <div class="bg-white p-2 rounded-xl shadow-lg flex flex-wrap gap-2">
+                        <button onclick="showEcommerceFeature('marketplace')" id="marketplaceBtn" class="px-4 py-2 rounded-lg font-semibold transition-all bg-green-500 text-white text-sm">
+                            🏪 Marketplace
+                        </button>
+                        <button onclick="showEcommerceFeature('analytics')" id="analyticsBtn" class="px-4 py-2 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100 text-sm">
+                            📊 Analytics
+                        </button>
+                        <button onclick="showEcommerceFeature('supply')" id="supplyBtn" class="px-4 py-2 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100 text-sm">
+                            🚚 Supply Chain
+                        </button>
+                        <button onclick="showEcommerceFeature('income')" id="incomeBtn" class="px-4 py-2 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100 text-sm">
+                            💰 Income Boost
+                        </button>
+                        <button onclick="showEcommerceFeature('sustainable')" id="sustainableBtn" class="px-4 py-2 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100 text-sm">
+                            🌱 Sustainable
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Marketplace Feature -->
+                <div id="marketplaceFeature" class="space-y-8">
+                    <!-- User Type Selection -->
+                    <div class="flex justify-center mb-8">
+                        <div class="bg-white p-2 rounded-xl shadow-lg">
+                            <button onclick="switchUserType('buyer')" id="buyerBtn" class="px-6 py-3 rounded-lg font-semibold transition-all bg-green-500 text-white">
+                                👤 Buyer Portal
+                            </button>
+                            <button onclick="switchUserType('farmer')" id="farmerBtn" class="px-6 py-3 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100">
+                                👨‍🌾 Farmer Portal
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Buyer Portal -->
+                    <div id="buyerPortal" class="space-y-8">
+                        <!-- Shopping Cart Header -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <h2 class="text-2xl font-bold text-gray-800">🛍️ Fresh Produce Marketplace</h2>
+                                <div class="flex items-center space-x-4">
+                                    <div class="relative">
+                                        <button onclick="toggleCart()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+                                            🛒 Cart
+                                        </button>
+                                        <div id="cartBadge" class="cart-badge hidden">0</div>
+                                    </div>
+                                    <div class="text-lg font-bold text-green-600">Total: ₹<span id="cartTotal">0</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product Grid -->
+                        <div class="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6" id="productGrid">
+                            <!-- Products will be dynamically loaded here -->
+                        </div>
+                        
+                        <!-- Shopping Cart Modal -->
+                        <div id="cartModal" class="fixed inset-0 z-50 modal hidden">
+                            <div class="flex items-center justify-center min-h-screen p-4">
+                                <div class="modal-content w-full max-w-4xl p-8">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <h2 class="text-3xl font-bold text-gray-800">🛒 Shopping Cart</h2>
+                                        <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                                    </div>
+                                    
+                                    <div id="cartItems" class="space-y-4 mb-6">
+                                        <!-- Cart items will be displayed here -->
+                                    </div>
+                                    
+                                    <div class="border-t pt-6">
+                                        <div class="flex justify-between items-center mb-6">
+                                            <div class="text-2xl font-bold">Total: ₹<span id="modalCartTotal">0</span></div>
+                                            <button onclick="proceedToCheckout()" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold text-lg transition-colors">
+                                                💳 Proceed to Checkout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Checkout Modal -->
+                        <div id="checkoutModal" class="fixed inset-0 z-50 modal hidden">
+                            <div class="flex items-center justify-center min-h-screen p-4">
+                                <div class="modal-content w-full max-w-2xl p-8">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <h2 class="text-3xl font-bold text-gray-800">💳 Secure Checkout</h2>
+                                        <button onclick="closeCheckout()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                                    </div>
+                                    
+                                    <form id="checkoutForm" onsubmit="processPayment(event)" class="space-y-6">
+                                        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                                            <p class="text-yellow-800 font-semibold">⚠️ Important: Orders cannot be cancelled once confirmed</p>
+                                        </div>
+                                        
+                                        <div class="grid md:grid-cols-2 gap-6">
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                                <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                                                <input type="tel" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-semibold text-gray-700 mb-2">Delivery Address</label>
+                                            <textarea required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" rows="3"></textarea>
+                                        </div>
+                                        
+                                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                                            <h3 class="text-lg font-bold text-blue-800 mb-4">💳 Payment Method (Digital Only)</h3>
+                                            <div class="space-y-3">
+                                                <label class="flex items-center space-x-3">
+                                                    <input type="radio" name="payment" value="upi" required class="text-green-500">
+                                                    <span>📱 UPI Payment</span>
+                                                </label>
+                                                <label class="flex items-center space-x-3">
+                                                    <input type="radio" name="payment" value="card" required class="text-green-500">
+                                                    <span>💳 Credit/Debit Card</span>
+                                                </label>
+                                                <label class="flex items-center space-x-3">
+                                                    <input type="radio" name="payment" value="wallet" required class="text-green-500">
+                                                    <span>👛 Digital Wallet</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex justify-between items-center pt-6 border-t">
+                                            <div class="text-2xl font-bold">Total: ₹<span id="checkoutTotal">0</span></div>
+                                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-xl font-bold text-lg transition-colors">
+                                                🔒 Confirm & Pay
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Farmer Portal -->
+                    <div id="farmerPortal" class="space-y-8 hidden">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">👨‍🌾 Farmer Dashboard</h2>
+                            
+                            <!-- Language Selection -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">🌍 Select Your Language</label>
+                                <select id="farmerLanguage" onchange="updateFarmerLanguage()" class="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                                    <option value="en">English</option>
+                                    <option value="hi">हिंदी (Hindi)</option>
+                                    <option value="te">తెలుగు (Telugu)</option>
+                                    <option value="ta">தமிழ் (Tamil)</option>
+                                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                                    <option value="mr">मराठी (Marathi)</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Orders Section -->
+                            <div class="space-y-6">
+                                <h3 class="text-xl font-bold text-gray-800" id="ordersTitle">📦 Incoming Orders</h3>
+                                <div id="farmerOrders" class="space-y-4">
+                                    <!-- Orders will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Analytics Feature -->
+                <div id="analyticsFeature" class="space-y-8 hidden">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">📊 Market Analytics & Insights</h2>
+                        
+                        <div class="grid lg:grid-cols-3 gap-8">
+                            <div class="analytics-chart p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-yellow-800 mb-4">📈 Price Trends</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <span>Tomatoes</span>
+                                        <span class="text-green-600 font-bold">↗ ₹45/kg (+12%)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Wheat</span>
+                                        <span class="text-red-600 font-bold">↘ ₹2450/quintal (-3%)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Rice</span>
+                                        <span class="text-green-600 font-bold">↗ ₹3200/quintal (+8%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-highlight p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-blue-800 mb-4">🎯 Demand Forecast</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-green-100 p-3 rounded-lg">
+                                        <div class="font-bold text-green-800">High Demand</div>
+                                        <div class="text-sm text-green-700">Organic Vegetables, Pulses</div>
+                                    </div>
+                                    <div class="bg-yellow-100 p-3 rounded-lg">
+                                        <div class="font-bold text-yellow-800">Medium Demand</div>
+                                        <div class="text-sm text-yellow-700">Grains, Spices</div>
+                                    </div>
+                                    <div class="bg-red-100 p-3 rounded-lg">
+                                        <div class="font-bold text-red-800">Low Demand</div>
+                                        <div class="text-sm text-red-700">Seasonal Fruits</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="supply-chain p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-purple-800 mb-4">🌍 Market Reach</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span>Local Markets</span>
+                                        <span class="font-bold">2,847</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>State Coverage</span>
+                                        <span class="font-bold">28 States</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Export Markets</span>
+                                        <span class="font-bold">15 Countries</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Supply Chain Feature -->
+                <div id="supplyFeature" class="space-y-8 hidden">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🚚 Supply Chain Optimization</h2>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div class="supply-chain p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-purple-800 mb-4">📦 Logistics Tracking</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-white p-4 rounded-lg border border-purple-200">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="font-bold">Order #12345</span>
+                                            <span class="status-shipped">SHIPPED</span>
+                                        </div>
+                                        <div class="text-sm text-gray-600">Delhi → Mumbai | ETA: 2 days</div>
+                                        <div class="progress-bar mt-2" style="width: 65%;"></div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-purple-200">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="font-bold">Order #12346</span>
+                                            <span class="status-delivered">DELIVERED</span>
+                                        </div>
+                                        <div class="text-sm text-gray-600">Bangalore → Chennai | Completed</div>
+                                        <div class="progress-bar mt-2" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-highlight p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-blue-800 mb-4">📊 Inventory Management</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center p-3 bg-white rounded-lg border border-blue-200">
+                                        <div>
+                                            <div class="font-bold">Tomatoes</div>
+                                            <div class="text-sm text-gray-600">Fresh Stock</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="font-bold text-green-600">2,450 kg</div>
+                                            <div class="text-xs text-gray-500">Available</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-white rounded-lg border border-blue-200">
+                                        <div>
+                                            <div class="font-bold">Wheat</div>
+                                            <div class="text-sm text-gray-600">Grain Storage</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="font-bold text-yellow-600">850 quintal</div>
+                                            <div class="text-xs text-gray-500">Low Stock</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Income Boost Feature -->
+                <div id="incomeFeature" class="space-y-8 hidden">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">💰 Farmer Income Boost</h2>
+                        
+                        <div class="grid lg:grid-cols-3 gap-8">
+                            <div class="income-boost p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-green-800 mb-4">📈 Direct Sales Impact</h3>
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl font-bold text-green-600">+45%</div>
+                                    <div class="text-sm text-green-700">Average Income Increase</div>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span>Before Platform:</span>
+                                        <span>₹25,000/month</span>
+                                    </div>
+                                    <div class="flex justify-between font-bold">
+                                        <span>After Platform:</span>
+                                        <span class="text-green-600">₹36,250/month</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-highlight p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-blue-800 mb-4">🏆 Premium Pricing</h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                        <div class="font-bold">Organic Certification</div>
+                                        <div class="text-sm text-blue-700">+25% price premium</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                        <div class="font-bold">Quality Grading</div>
+                                        <div class="text-sm text-blue-700">+15% for Grade A</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                        <div class="font-bold">Direct Buyer Access</div>
+                                        <div class="text-sm text-blue-700">No middleman costs</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="supply-chain p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-purple-800 mb-4">💳 Payment Benefits</h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                        <div class="font-bold">Instant Payments</div>
+                                        <div class="text-sm text-purple-700">Digital transactions</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                        <div class="font-bold">Advance Booking</div>
+                                        <div class="text-sm text-purple-700">50% advance payment</div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                        <div class="font-bold">Bulk Orders</div>
+                                        <div class="text-sm text-purple-700">Volume discounts</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sustainable Agriculture Feature -->
+                <div id="sustainableFeature" class="space-y-8 hidden">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🌱 Sustainable Agriculture</h2>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div class="sustainable-agri p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-emerald-800 mb-4">🌿 Eco-Friendly Practices</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-white p-4 rounded-lg border border-emerald-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <div class="text-2xl">🚫</div>
+                                            <div class="font-bold">Pesticide-Free Farming</div>
+                                        </div>
+                                        <div class="text-sm text-emerald-700">Natural pest control methods</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-emerald-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <div class="text-2xl">💧</div>
+                                            <div class="font-bold">Water Conservation</div>
+                                        </div>
+                                        <div class="text-sm text-emerald-700">Drip irrigation systems</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-emerald-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <div class="text-2xl">🔄</div>
+                                            <div class="font-bold">Crop Rotation</div>
+                                        </div>
+                                        <div class="text-sm text-emerald-700">Soil health improvement</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="income-boost p-6 rounded-2xl">
+                                <h3 class="text-xl font-bold text-green-800 mb-4">🏅 Carbon Credits Program</h3>
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl font-bold text-green-600">₹12,500</div>
+                                    <div class="text-sm text-green-700">Monthly Carbon Credits Earned</div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg border border-green-200">
+                                        <div class="flex justify-between">
+                                            <span>CO₂ Reduced:</span>
+                                            <span class="font-bold">2.5 tons</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-green-200">
+                                        <div class="flex justify-between">
+                                            <span>Credits Rate:</span>
+                                            <span class="font-bold">₹5,000/ton</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 4: AI Crop Disease Detection -->
+    <div id="aiDetectionPage" class="min-h-screen hidden">
+        <section class="py-20 bg-gradient-to-br from-red-50 to-pink-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold mb-6 text-gray-800">🤖 AI Crop Disease Detection System</h1>
+                    <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                        Advanced computer vision system with live treatment plans and nearby farmer network
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Image Upload Section -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">📸 Upload Crop Image</h3>
+                        
+                        <div id="uploadArea" class="disease-detection-area p-8 text-center cursor-pointer" onclick="document.getElementById('imageInput').click()">
+                            <div class="text-6xl mb-4">📷</div>
+                            <h4 class="text-xl font-bold text-gray-700 mb-2">Click to Upload or Drag & Drop</h4>
+                            <p class="text-gray-600 mb-4">Support: JPG, PNG, WebP (Max 10MB)</p>
+                            <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                📁 Choose Image
+                            </button>
+                        </div>
+                        
+                        <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        
+                        <!-- Image Preview -->
+                        <div id="imagePreview" class="mt-6 hidden">
+                            <h4 class="text-lg font-bold text-gray-700 mb-3">📋 Image Preview</h4>
+                            <div class="border-2 border-gray-200 rounded-lg p-4">
+                                <img id="previewImg" class="w-full h-64 object-cover rounded-lg mb-4">
+                                <div class="flex justify-between items-center">
+                                    <span id="fileName" class="text-sm text-gray-600"></span>
+                                    <button onclick="analyzeImage()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                                        🔍 Analyze Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Treatment Results -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">💊 Live Treatment Plan</h3>
+                        
+                        <div id="treatmentPlaceholder" class="text-center py-12">
+                            <div class="text-6xl mb-4 opacity-50">🤖</div>
+                            <p class="text-gray-500 text-lg">Upload an image to get live treatment plan</p>
+                        </div>
+                        
+                        <div id="liveTreatmentResults" class="hidden space-y-6">
+                            <!-- Loading Animation -->
+                            <div id="treatmentLoading" class="text-center py-8 hidden">
+                                <div class="text-4xl mb-4 tech-innovation">🔄</div>
+                                <p class="text-lg font-semibold text-gray-700">Analyzing and preparing treatment...</p>
+                                <div class="mt-4">
+                                    <div class="progress-bar w-full"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Live Treatment Display -->
+                            <div id="liveTreatmentDisplay" class="hidden space-y-4">
+                                <!-- Treatment will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nearby Farmers Network -->
+                <div class="mt-16 bg-white p-8 rounded-3xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">👥 Nearby Farmers Network</h3>
+                    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6" id="nearbyFarmers">
+                        <!-- Nearby farmers will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- Disease Database -->
+                <div class="mt-16 bg-white p-8 rounded-3xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">📚 Disease Database & Prevention Guide</h3>
+                    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+                        <div class="insight-card p-6 rounded-2xl">
+                            <div class="text-center mb-4">
+                                <div class="text-4xl mb-2">🍄</div>
+                                <h4 class="font-bold text-gray-800">Fungal Diseases</h4>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Late Blight</span>
+                                    <span class="text-red-600">Critical</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Powdery Mildew</span>
+                                    <span class="text-yellow-600">Moderate</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Rust</span>
+                                    <span class="text-orange-600">High</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card p-6 rounded-2xl">
+                            <div class="text-center mb-4">
+                                <div class="text-4xl mb-2">🦠</div>
+                                <h4 class="font-bold text-gray-800">Bacterial Infections</h4>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Bacterial Wilt</span>
+                                    <span class="text-red-600">Critical</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Fire Blight</span>
+                                    <span class="text-orange-600">High</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Leaf Spot</span>
+                                    <span class="text-yellow-600">Moderate</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card p-6 rounded-2xl">
+                            <div class="text-center mb-4">
+                                <div class="text-4xl mb-2">🧬</div>
+                                <h4 class="font-bold text-gray-800">Viral Diseases</h4>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Mosaic Virus</span>
+                                    <span class="text-red-600">Critical</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Leaf Curl</span>
+                                    <span class="text-orange-600">High</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Yellowing</span>
+                                    <span class="text-yellow-600">Moderate</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card p-6 rounded-2xl">
+                            <div class="text-center mb-4">
+                                <div class="text-4xl mb-2">🌱</div>
+                                <h4 class="font-bold text-gray-800">Nutrient Issues</h4>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Nitrogen Deficiency</span>
+                                    <span class="text-yellow-600">Moderate</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Iron Chlorosis</span>
+                                    <span class="text-green-600">Low</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Potassium Lack</span>
+                                    <span class="text-orange-600">High</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 5: Food Donation & Waste Reduction -->
+    <div id="foodDonationPage" class="min-h-screen hidden">
+        <section class="py-20 bg-gradient-to-br from-orange-50 to-yellow-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold mb-6 text-gray-800">🍎 Food Donation & Waste Reduction</h1>
+                    <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                        Restricted access platform for verified donors and NGOs with complete data management
+                    </p>
+                </div>
+                
+                <!-- Access Control -->
+                <div class="mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">🔒</div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Restricted Access System</h2>
+                            <p class="text-gray-600 mb-6">This platform is restricted to verified donors and registered NGOs only</p>
+                            
+                            <div class="flex justify-center space-x-4">
+                                <button onclick="requestAccess('donor')" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    🏪 Request Donor Access
+                                </button>
+                                <button onclick="requestAccess('ngo')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    🏢 Request NGO Access
+                                </button>
+                                <button onclick="simulateAccess()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    🔓 Demo Access (Simulation)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Access Granted Section (Hidden by default) -->
+                <div id="accessGrantedSection" class="hidden">
+                    <!-- User Type Selection -->
+                    <div class="flex justify-center mb-8">
+                        <div class="bg-white p-2 rounded-xl shadow-lg">
+                            <button onclick="switchDonationType('donor')" id="donorBtn" class="px-6 py-3 rounded-lg font-semibold transition-all bg-orange-500 text-white">
+                                🏪 Donor Portal
+                            </button>
+                            <button onclick="switchDonationType('ngo')" id="ngoBtn" class="px-6 py-3 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100">
+                                🏢 NGO Portal
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Donor Portal -->
+                    <div id="donorPortal" class="space-y-8">
+                        <!-- Donor Data Management -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">📋 Donor Data Management</h2>
+                            
+                            <div class="grid lg:grid-cols-2 gap-8">
+                                <div class="access-granted p-6 rounded-2xl">
+                                    <h3 class="text-xl font-bold text-green-800 mb-4">🏪 Your Donor Profile</h3>
+                                    <div class="space-y-3">
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Organization:</span>
+                                                <span>Green Valley Restaurant</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Verification Status:</span>
+                                                <span class="text-green-600 font-bold">✅ Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Total Donations:</span>
+                                                <span class="font-bold">247</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Food Saved:</span>
+                                                <span class="font-bold">12.5 tons</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="feature-highlight p-6 rounded-2xl">
+                                    <h3 class="text-xl font-bold text-blue-800 mb-4">📦 Available Items Tracking</h3>
+                                    <div class="space-y-3">
+                                        <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                            <div class="flex justify-between items-center">
+                                                <div>
+                                                    <div class="font-bold">Cooked Meals</div>
+                                                    <div class="text-sm text-gray-600">Ready to serve</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="font-bold text-green-600">50 servings</div>
+                                                    <div class="text-xs text-green-500">Active</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                            <div class="flex justify-between items-center">
+                                                <div>
+                                                    <div class="font-bold">Fresh Vegetables</div>
+                                                    <div class="text-sm text-gray-600">Organic produce</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="font-bold text-yellow-600">25 kg</div>
+                                                    <div class="text-xs text-yellow-500">Pending</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                            <div class="flex justify-between items-center">
+                                                <div>
+                                                    <div class="font-bold">Bakery Items</div>
+                                                    <div class="text-sm text-gray-600">Fresh bread & pastries</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="font-bold text-red-600">30 items</div>
+                                                    <div class="text-xs text-red-500">Urgent</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Create Donation Form -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">🍽️ Create Food Donation</h2>
+                            
+                            <form id="donationForm" onsubmit="submitDonation(event)" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Organization/Restaurant Name</label>
+                                        <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Contact Person</label>
+                                        <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Food Type</label>
+                                        <select required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                            <option value="">Select food type</option>
+                                            <option value="cooked">🍛 Cooked Meals</option>
+                                            <option value="raw">🥬 Raw Ingredients</option>
+                                            <option value="packaged">📦 Packaged Food</option>
+                                            <option value="bakery">🍞 Bakery Items</option>
+                                            <option value="dairy">🥛 Dairy Products</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Quantity (Servings/Kg)</label>
+                                        <input type="number" required min="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Pickup Address</label>
+                                    <textarea required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-3 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Available From</label>
+                                        <input type="time" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Available Until</label>
+                                        <input type="time" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Urgency Level</label>
+                                        <select required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                            <option value="low">🟢 Low (4+ hours)</option>
+                                            <option value="medium">🟡 Medium (2-4 hours)</option>
+                                            <option value="high">🔴 High (< 2 hours)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors">
+                                    🚀 Post Donation
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Active Status Monitoring -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">📊 Active Status Monitoring</h3>
+                            <div id="activeDonations" class="space-y-4">
+                                <!-- Active donations will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NGO Portal -->
+                    <div id="ngoPortal" class="space-y-8 hidden">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">🏢 NGO Dashboard</h2>
+                            
+                            <!-- NGO Profile -->
+                            <div class="access-granted p-6 rounded-2xl mb-8">
+                                <h3 class="text-xl font-bold text-green-800 mb-4">🏢 Your NGO Profile</h3>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-3">
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Organization:</span>
+                                                <span>Hope Foundation</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Registration:</span>
+                                                <span class="text-green-600 font-bold">✅ Verified NGO</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">Collections:</span>
+                                                <span class="font-bold">189</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg border border-green-200">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">People Fed:</span>
+                                                <span class="font-bold">8,450</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Available Donations -->
+                            <div class="space-y-6">
+                                <h3 class="text-xl font-bold text-gray-800">🍽️ Available Food Donations</h3>
+                                <div id="availableDonations" class="grid lg:grid-cols-2 gap-6">
+                                    <!-- Available donations will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Impact Analytics -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">📊 Impact Analytics</h3>
+                            <div class="grid md:grid-cols-4 gap-6">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-3 market-animation">🍽️</div>
+                                    <div class="text-2xl font-bold text-orange-600">18,750</div>
+                                    <div class="text-sm text-gray-600">Meals Collected</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl mb-3 market-animation" style="animation-delay: 0.3s;">👥</div>
+                                    <div class="text-2xl font-bold text-green-600">12,450</div>
+                                    <div class="text-sm text-gray-600">People Fed</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl mb-3 market-animation" style="animation-delay: 0.6s;">♻️</div>
+                                    <div class="text-2xl font-bold text-blue-600">4.2 tons</div>
+                                    <div class="text-sm text-gray-600">Waste Prevented</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl mb-3 market-animation" style="animation-delay: 0.9s;">🌍</div>
+                                    <div class="text-2xl font-bold text-purple-600">₹6.8L</div>
+                                    <div class="text-sm text-gray-600">Value Saved</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="fixed inset-0 z-50 modal hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content w-full max-w-4xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">About Agriculture, Food Tech & Rural Development</h2>
+                    <button onclick="closeModal('aboutModal')" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🌾🚜🤖</div>
+                        <p class="text-lg text-gray-600">
+                            Agri Sense is a comprehensive Agriculture, Food Tech & Rural Development platform 
+                            that revolutionizes farming through integrated technology solutions with enhanced features.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 text-green-600">🎯 Complete Project Overview</h3>
+                            <p class="text-gray-600 mb-4">
+                                This comprehensive platform integrates three major agricultural technology solutions 
+                                with advanced features including market analytics, supply chain optimization, 
+                                live treatment plans, and restricted access food donation coordination.
+                            </p>
+                            
+                            <h3 class="text-xl font-bold mb-4 text-blue-600">🌟 Enhanced Features</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-green-500">✓</span>
+                                    <span>Digital marketplace with analytics & supply chain optimization</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-green-500">✓</span>
+                                    <span>Live treatment plans displayed on screen (no email/phone)</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-green-500">✓</span>
+                                    <span>Nearby farmers network for disease alerts</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-green-500">✓</span>
+                                    <span>Restricted access food donation with verified users</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-green-500">✓</span>
+                                    <span>Complete donor data management and active status tracking</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 text-purple-600">📊 Enhanced Impact Statistics</h3>
+                            <div class="space-y-4">
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <div class="text-2xl font-bold text-green-600">750K+</div>
+                                    <div class="text-sm text-green-700">Farmers Connected Globally</div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <div class="text-2xl font-bold text-blue-600">₹185Cr</div>
+                                    <div class="text-sm text-blue-700">Monthly Transaction Volume</div>
+                                </div>
+                                <div class="bg-yellow-50 p-4 rounded-lg">
+                                    <div class="text-2xl font-bold text-yellow-600">3.8M</div>
+                                    <div class="text-sm text-yellow-700">Tons of Food Waste Prevented</div>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <div class="text-2xl font-bold text-purple-600">99.2%</div>
+                                    <div class="text-sm text-purple-700">AI Detection Accuracy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">🚀 Three Core Solutions</h3>
+                        <p class="text-gray-600">
+                            <strong>1. Rural E-commerce Platform:</strong> Complete marketplace with digital payments, market analytics, supply chain optimization, farmer income boost programs, and sustainable agriculture initiatives.
+                            <br><br>
+                            <strong>2. AI Crop Disease Detection:</strong> Computer vision system with live treatment plans displayed on screen, nearby farmers network for disease alerts, and comprehensive disease database.
+                            <br><br>
+                            <strong>3. Food Donation & Waste Reduction:</strong> Restricted access platform for verified donors and NGOs with complete data management, active status monitoring, and impact analytics.
+                            <br><br>
+                            Built with advanced AI/ML algorithms, secure access controls, real-time analytics, and comprehensive user management systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-50 modal hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content w-full max-w-2xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">Contact & Support</h2>
+                    <button onclick="closeModal('contactModal')" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">📞💬📧</div>
+                        <p class="text-lg text-gray-600">
+                            Get in touch with our support team for assistance, partnerships, or technical queries.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                            <h3 class="text-xl font-bold mb-4 text-green-800">📧 Email Support</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="font-semibold text-gray-700">General Inquiries:</p>
+                                    <a href="mailto:info@agrisense.com" class="text-green-600 hover:text-green-700">info@agrisense.com</a>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Technical Support:</p>
+                                    <a href="mailto:support@agrisense.com" class="text-green-600 hover:text-green-700">support@agrisense.com</a>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">E-commerce Issues:</p>
+                                    <a href="mailto:orders@agrisense.com" class="text-green-600 hover:text-green-700">orders@agrisense.com</a>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Food Donation Access:</p>
+                                    <a href="mailto:donations@agrisense.com" class="text-green-600 hover:text-green-700">donations@agrisense.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                            <h3 class="text-xl font-bold mb-4 text-blue-800">📱 Phone Support</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="font-semibold text-gray-700">Farmer Helpline:</p>
+                                    <a href="tel:+911800123456" class="text-blue-600 hover:text-blue-700 text-lg">+91 1800-123-456</a>
+                                    <p class="text-sm text-gray-600">24/7 Support Available</p>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Order Support:</p>
+                                    <a href="tel:+911234567890" class="text-blue-600 hover:text-blue-700 text-lg">+91 12345-67890</a>
+                                    <p class="text-sm text-gray-600">Mon-Fri, 9 AM - 6 PM IST</p>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">AI Detection Support:</p>
+                                    <a href="tel:+919876543210" class="text-blue-600 hover:text-blue-700 text-lg">+91 98765-43210</a>
+                                    <p class="text-sm text-gray-600">Technical Issues Only</p>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-700">Donation Platform:</p>
+                                    <a href="tel:+919123456789" class="text-blue-600 hover:text-blue-700 text-lg">+91 91234-56789</a>
+                                    <p class="text-sm text-gray-600">Access Requests & Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-200">
+                        <h3 class="text-xl font-bold mb-4 text-purple-800">🌐 Other Channels</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">💬</div>
+                                <p class="font-semibold">Live Chat</p>
+                                <p class="text-sm text-gray-600">Available on website</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">📱</div>
+                                <p class="font-semibold">WhatsApp</p>
+                                <p class="text-sm text-gray-600">+91 98765-43210</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🌐</div>
+                                <p class="font-semibold">Social Media</p>
+                                <p class="text-sm text-gray-600">@AgriSenseOfficial</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <p class="text-center text-yellow-800">
+                            <strong>Response Time:</strong> We typically respond to all inquiries within 2-4 hours during business hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPage = 'home';
+        let navigationHistory = ['home'];
+        let cart = [];
+        let orders = [];
+        let donations = [];
+        let hasAccess = false;
+        let currentEcommerceFeature = 'marketplace';
+        
+        // Sample product data
+        const products = [
+            { id: 1, name: 'Organic Tomatoes', price: 45, unit: 'kg', farmer: 'Raj Kumar', location: 'Punjab', image: '🍅', stock: 50 },
+            { id: 2, name: 'Fresh Wheat', price: 2450, unit: 'quintal', farmer: 'Suresh Patel', location: 'Haryana', image: '🌾', stock: 20 },
+            { id: 3, name: 'Basmati Rice', price: 3200, unit: 'quintal', farmer: 'Amit Singh', location: 'UP', image: '🍚', stock: 15 },
+            { id: 4, name: 'Green Chilies', price: 80, unit: 'kg', farmer: 'Lakshmi Devi', location: 'Karnataka', image: '🌶️', stock: 30 },
+            { id: 5, name: 'Fresh Onions', price: 35, unit: 'kg', farmer: 'Mohan Reddy', location: 'Maharashtra', image: '🧅', stock: 100 },
+            { id: 6, name: 'Organic Potatoes', price: 25, unit: 'kg', farmer: 'Ravi Sharma', location: 'Bihar', image: '🥔', stock: 80 },
+            { id: 7, name: 'Fresh Carrots', price: 55, unit: 'kg', farmer: 'Priya Kumari', location: 'Rajasthan', image: '🥕', stock: 40 },
+            { id: 8, name: 'Spinach Leaves', price: 30, unit: 'kg', farmer: 'Ganesh Rao', location: 'Telangana', image: '🥬', stock: 25 }
+        ];
+        
+        // Sample nearby farmers data
+        const nearbyFarmers = [
+            { name: 'Rajesh Kumar', location: '2.5 km away', crops: 'Tomatoes, Wheat', experience: '15 years', phone: '+91 98765-43210', status: 'online' },
+            { name: 'Priya Sharma', location: '4.1 km away', crops: 'Rice, Vegetables', experience: '12 years', phone: '+91 87654-32109', status: 'online' },
+            { name: 'Mohan Singh', location: '6.8 km away', crops: 'Pulses, Spices', experience: '20 years', phone: '+91 76543-21098', status: 'offline' },
+            { name: 'Lakshmi Devi', location: '8.2 km away', crops: 'Organic Farming', experience: '18 years', phone: '+91 65432-10987', status: 'online' }
+        ];
+        
+        // Language translations
+        const translations = {
+            en: {
+                ordersTitle: '📦 Incoming Orders',
+                newOrder: 'New Order Received',
+                orderFrom: 'Order from',
+                items: 'Items',
+                total: 'Total',
+                address: 'Delivery Address',
+                phone: 'Phone',
+                confirmOrder: 'Confirm Order',
+                orderConfirmed: 'Order Confirmed'
+            },
+            hi: {
+                ordersTitle: '📦 आने वाले ऑर्डर',
+                newOrder: 'नया ऑर्डर प्राप्त',
+                orderFrom: 'ऑर्डर से',
+                items: 'वस्तुएं',
+                total: 'कुल',
+                address: 'डिलीवरी पता',
+                phone: 'फोन',
+                confirmOrder: 'ऑर्डर की पुष्टि करें',
+                orderConfirmed: 'ऑर्डर की पुष्टि हो गई'
+            },
+            te: {
+                ordersTitle: '📦 వచ్చే ఆర్డర్లు',
+                newOrder: 'కొత్త ఆర్డర్ వచ్చింది',
+                orderFrom: 'ఆర్డర్ నుండి',
+                items: 'వస్తువులు',
+                total: 'మొత్తం',
+                address: 'డెలివరీ చిరునామా',
+                phone: 'ఫోన్',
+                confirmOrder: 'ఆర్డర్ నిర్ధారించండి',
+                orderConfirmed: 'ఆర్డర్ నిర్ధారించబడింది'
+            },
+            ta: {
+                ordersTitle: '📦 வரும் ஆர்டர்கள்',
+                newOrder: 'புதிய ஆர்டர் வந்துள்ளது',
+                orderFrom: 'ஆர்டர் இருந்து',
+                items: 'பொருட்கள்',
+                total: 'மொத்தம்',
+                address: 'டெலிவரி முகவரி',
+                phone: 'தொலைபேசி',
+                confirmOrder: 'ஆர்டரை உறுதிப்படுத்தவும்',
+                orderConfirmed: 'ஆர்டர் உறுதிப்படுத்தப்பட்டது'
+            },
+            kn: {
+                ordersTitle: '📦 ಬರುವ ಆರ್ಡರ್‌ಗಳು',
+                newOrder: 'ಹೊಸ ಆರ್ಡರ್ ಬಂದಿದೆ',
+                orderFrom: 'ಆರ್ಡರ್ ನಿಂದ',
+                items: 'ವಸ್ತುಗಳು',
+                total: 'ಒಟ್ಟು',
+                address: 'ಡೆಲಿವರಿ ವಿಳಾಸ',
+                phone: 'ಫೋನ್',
+                confirmOrder: 'ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ',
+                orderConfirmed: 'ಆರ್ಡರ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ'
+            },
+            mr: {
+                ordersTitle: '📦 येणारे ऑर्डर',
+                newOrder: 'नवीन ऑर्डर आला',
+                orderFrom: 'ऑर्डर पासून',
+                items: 'वस्तू',
+                total: 'एकूण',
+                address: 'डिलिव्हरी पत्ता',
+                phone: 'फोन',
+                confirmOrder: 'ऑर्डर पुष्टी करा',
+                orderConfirmed: 'ऑर्डर पुष्टी झाली'
+            }
+        };
+        
+        // Page navigation functions
+        function showFunctionalities() {
+            navigateToPage('functionalities');
+        }
+        
+        function showEcommercePage() {
+            navigateToPage('ecommerce');
+            loadProducts();
+        }
+        
+        function showAIDetectionPage() {
+            navigateToPage('aiDetection');
+            setupImageUpload();
+            loadNearbyFarmers();
+        }
+        
+        function showFoodDonationPage() {
+            navigateToPage('foodDonation');
+            loadDonations();
+        }
+        
+        function navigateToPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('[id$="Page"]').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+            
+            // Update navigation history
+            if (navigationHistory[navigationHistory.length - 1] !== pageId) {
+                navigationHistory.push(pageId);
+            }
+            
+            currentPage = pageId;
+            updateBackButton();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Show notification
+            const pageNames = {
+                'home': 'Home Dashboard',
+                'functionalities': 'Main Functionalities',
+                'ecommerce': 'Rural E-commerce Platform',
+                'aiDetection': 'AI Crop Disease Detection',
+                'foodDonation': 'Food Donation & Waste Reduction'
+            };
+            
+            showNotification(`📍 Navigated to ${pageNames[pageId]}`, 'info');
+        }
+        
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                // Remove current page
+                navigationHistory.pop();
+                
+                // Get previous page
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                
+                // Navigate to previous page
+                navigateToPage(previousPage);
+                
+                // Remove the duplicate entry that navigateToPage adds
+                navigationHistory.pop();
+                
+                showNotification(`← Returned to previous page`, 'info');
+            }
+        }
+        
+        function updateBackButton() {
+            const backButton = document.getElementById('backButton');
+            if (navigationHistory.length > 1 && currentPage !== 'home') {
+                backButton.classList.remove('hidden');
+            } else {
+                backButton.classList.add('hidden');
+            }
+        }
+        
+        // E-commerce feature navigation
+        function showEcommerceFeature(feature) {
+            // Hide all features
+            document.querySelectorAll('[id$="Feature"]').forEach(feat => {
+                feat.classList.add('hidden');
+            });
+            
+            // Show selected feature
+            document.getElementById(feature + 'Feature').classList.remove('hidden');
+            
+            // Update button states
+            document.querySelectorAll('[id$="Btn"]').forEach(btn => {
+                if (btn.id.includes('marketplace') || btn.id.includes('analytics') || btn.id.includes('supply') || btn.id.includes('income') || btn.id.includes('sustainable')) {
+                    btn.className = 'px-4 py-2 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100 text-sm';
+                }
+            });
+            
+            document.getElementById(feature + 'Btn').className = 'px-4 py-2 rounded-lg font-semibold transition-all bg-green-500 text-white text-sm';
+            
+            currentEcommerceFeature = feature;
+            
+            if (feature === 'marketplace') {
+                loadProducts();
+            }
+        }
+        
+        // E-commerce functions
+        function switchUserType(type) {
+            const buyerBtn = document.getElementById('buyerBtn');
+            const farmerBtn = document.getElementById('farmerBtn');
+            const buyerPortal = document.getElementById('buyerPortal');
+            const farmerPortal = document.getElementById('farmerPortal');
+            
+            if (type === 'buyer') {
+                buyerBtn.className = 'px-6 py-3 rounded-lg font-semibold transition-all bg-green-500 text-white';
+                farmerBtn.className = 'px-6 py-3 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100';
+                buyerPortal.classList.remove('hidden');
+                farmerPortal.classList.add('hidden');
+            } else {
+                farmerBtn.className = 'px-6 py-3 rounded-lg font-semibold transition-all bg-green-500 text-white';
+                buyerBtn.className = 'px-6 py-3 rounded-lg font-semibold transition-all text-gray-600 hover:bg-gray-100';
+                farmerPortal.classList.remove('hidden');
+                buyerPortal.classList.add('hidden');
+                loadFarmerOrders();
+            }
+        }
+        
+        function loadProducts() {
+            const productGrid = document.getElementById('productGrid');
+            if (!productGrid) return;
+            
+            productGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white p-6 rounded-2xl shadow-lg';
+                productCard.innerHTML = `
+                    <div class="text-center mb-4">
+                        <div class="text-6xl mb-3">${product.image}</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-2">by ${product.farmer}</p>
+                        <p class="text-gray-500 text-xs">📍 ${product.location}</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">₹${product.price}</span>
+                            <span class="text-sm text-gray-500">per ${product.unit}</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Stock: ${product.stock} ${product.unit}</span>
+                            <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">Fresh</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQuantity(${product.id}, -1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full font-bold transition-colors">-</button>
+                            <input type="number" id="qty-${product.id}" value="1" min="1" max="${product.stock}" class="quantity-input border border-gray-300 rounded-lg p-2">
+                            <button onclick="changeQuantity(${product.id}, 1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full font-bold transition-colors">+</button>
+                        </div>
+                        
+                        <button onclick="addToCart(${product.id})" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+        
+        function changeQuantity(productId, change) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const currentQty = parseInt(qtyInput.value);
+            const product = products.find(p => p.id === productId);
+            const newQty = Math.max(1, Math.min(product.stock, currentQty + change));
+            qtyInput.value = newQty;
+        }
+        
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const quantity = parseInt(document.getElementById(`qty-${productId}`).value);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity });
+            }
+            
+            updateCartDisplay();
+            showNotification(`🛒 ${product.name} added to cart!`, 'success');
+        }
+        
+        function updateCartDisplay() {
+            const cartBadge = document.getElementById('cartBadge');
+            const cartTotal = document.getElementById('cartTotal');
+            const modalCartTotal = document.getElementById('modalCartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9817660472e7be0a',t:'MTc1ODI2NzI0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
